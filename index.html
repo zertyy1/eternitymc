@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternity — Minecraft Championship</title>
+<meta name="description" content="Eternity — чемпионат по Minecraft: 7 режимов, 8 игр в ивенте, ELO-рейтинг и множитель очков до 3x.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;
+    --panel:#0b0b0d;
+    --panel-2:#101013;
+    --line:#1c1c21;
+    --gold-1:#FFEE00;
+    --gold-2:#C39601;
+    --gold:#E9C400;
+    --txt:#f2f2f3;
+    --muted:#8b8b93;
+    --red:#ff4d4d;
+    --blue:#4d9fff;
+    --grad:linear-gradient(90deg,var(--gold-1),var(--gold-2));
+    --w:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    font-size:15px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .label{
+    font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);
+  }
+  h2.sec-title{
+    font-style:italic;font-weight:900;font-size:clamp(28px,4vw,44px);
+    letter-spacing:-.02em;line-height:1.05;margin-top:10px;
+  }
+  .sec-sub{color:var(--muted);max-width:560px;margin-top:12px;font-size:14px}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(0,0,0,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{max-width:var(--w);margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+  .logo{font-style:italic;font-weight:900;font-size:22px;letter-spacing:-.03em}
+  .nav-links{display:flex;gap:26px;margin-left:8px}
+  .nav-links a{
+    font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#b9b9c0;
+    transition:color .15s;
+  }
+  .nav-links a:hover{color:var(--gold-1)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .lang{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    padding:11px 18px;border:1px solid transparent;border-radius:3px;cursor:pointer;
+    transition:.15s;background:none;color:inherit;font-family:inherit;
+  }
+  .btn-gold{background:var(--grad);color:#111}
+  .btn-gold:hover{filter:brightness(1.12)}
+  .btn-ghost{border-color:#2a2a31;color:#d5d5da}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-1)}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(1200px 520px at 50% -10%, rgba(255,238,0,.10), transparent 60%),
+      radial-gradient(900px 500px at 85% 30%, rgba(195,150,1,.08), transparent 65%),
+      linear-gradient(180deg,#0a0a0c 0%,#000 100%);
+  }
+  header.hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(70% 70% at 50% 35%,#000,transparent 75%);
+  }
+  .hero-in{
+    position:relative;max-width:var(--w);margin:0 auto;padding:88px 24px 76px;
+    display:grid;grid-template-columns:1.25fr .95fr;gap:56px;align-items:center;
+  }
+  .hero-mark{
+    width:54px;height:54px;border-radius:12px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    font-style:italic;font-weight:900;font-size:26px;color:#111;margin-bottom:22px;
+    box-shadow:0 0 44px rgba(255,238,0,.28);
+  }
+  h1{
+    font-style:italic;font-weight:900;letter-spacing:-.035em;line-height:.95;
+    font-size:clamp(46px,7vw,86px);text-transform:uppercase;
+  }
+  .hero-tag{margin-top:18px;font-size:16px;color:#c9c9d1;max-width:520px}
+  .hero-desc{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:520px}
+  .hero-cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+
+  /* right card */
+  .hero-card{border:1px solid #26262d;background:rgba(10,10,12,.78);padding:20px;backdrop-filter:blur(6px)}
+  .hero-card + .hero-card{margin-top:14px}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .event-title{font-style:italic;font-weight:900;font-size:20px;letter-spacing:-.01em}
+  .event-sub{font-size:12.5px;color:var(--muted)}
+  .ip-row{
+    display:flex;align-items:center;gap:10px;border:1px solid #26262d;
+    background:#0e0e11;padding:12px 14px;margin-top:6px;
+  }
+  .ip-row .ip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:700;letter-spacing:.02em;flex:1}
+  .copy{
+    font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:#111;background:var(--grad);border:none;border-radius:3px;padding:7px 12px;cursor:pointer;font-family:inherit;
+  }
+  .copy:hover{filter:brightness(1.12)}
+  .full{width:100%;margin-top:10px}
+  .hint{font-size:11px;color:#63636d;margin-top:8px}
+
+  /* ---------- STATS ---------- */
+  .stats{border-bottom:1px solid var(--line);background:var(--panel)}
+  .stats-in{
+    max-width:var(--w);margin:0 auto;padding:34px 24px;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
+  }
+  .stat{border-left:1px solid var(--line);padding-left:18px}
+  .stat b{
+    display:block;font-style:italic;font-weight:900;font-size:38px;line-height:1;
+    letter-spacing:-.03em;
+  }
+  .stat span{display:block;margin-top:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:78px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+  .pill{
+    font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    padding:9px 16px;border:1px solid #26262d;background:#0e0e11;color:#a7a7af;
+    border-radius:999px;cursor:pointer;transition:.15s;
+  }
+  .pill:hover{color:var(--gold-1);border-color:#3a3a44}
+  .pill.on{background:var(--grad);color:#111;border-color:transparent}
+
+  .games{margin-top:26px;border-top:1px solid var(--line)}
+  .game{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border-bottom:1px solid var(--line);background:var(--panel);
+    transition:background .2s;
+  }
+  .game:hover{background:var(--panel-2)}
+  .game:nth-child(even) .media{order:2}
+  .media{
+    position:relative;min-height:250px;overflow:hidden;
+    border-top:2px solid transparent;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .game:nth-child(1) .media,.game:nth-child(5) .media{border-top-color:var(--gold-1)}
+  .game:nth-child(2) .media,.game:nth-child(6) .media{border-top-color:var(--blue)}
+  .game:nth-child(3) .media,.game:nth-child(7) .media{border-top-color:var(--gold-2)}
+  .game:nth-child(4) .media{border-top-color:var(--red)}
+  .media::after{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:34px 34px;opacity:.5;
+  }
+  .m1{background:radial-gradient(120% 120% at 30% 20%,#2a2410,#0b0b0d 70%)}
+  .m2{background:radial-gradient(120% 120% at 70% 20%,#10222f,#0b0b0d 70%)}
+  .m3{background:radial-gradient(120% 120% at 30% 80%,#241a10,#0b0b0d 70%)}
+  .m4{background:radial-gradient(120% 120% at 70% 70%,#2b1216,#0b0b0d 70%)}
+  .m5{background:radial-gradient(120% 120% at 50% 20%,#1d1030,#0b0b0d 70%)}
+  .m6{background:radial-gradient(120% 120% at 30% 50%,#10291c,#0b0b0d 70%)}
+  .m7{background:radial-gradient(120% 120% at 70% 40%,#301f08,#0b0b0d 70%)}
+  .media .ghost{
+    position:relative;z-index:1;font-style:italic;font-weight:900;
+    font-size:clamp(44px,6vw,86px);letter-spacing:-.04em;text-transform:uppercase;
+    color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);
+    text-align:center;padding:0 18px;line-height:.95;
+  }
+  .media .tag{
+    position:absolute;z-index:2;left:14px;bottom:14px;
+    font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    background:rgba(0,0,0,.72);border:1px solid #2c2c34;color:var(--gold-1);
+    padding:6px 10px;
+  }
+  .game-body{padding:34px 34px;display:flex;flex-direction:column;justify-content:center}
+  .cat{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .game-body h3{font-style:italic;font-weight:900;font-size:30px;letter-spacing:-.02em;margin:8px 0 12px}
+  .game-body p{font-size:13.5px;color:#a9a9b2}
+  .facts{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}
+  .fact b{display:block;font-style:italic;font-weight:900;font-size:19px;color:var(--gold-1)}
+  .fact span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6d6d76}
+
+  /* ---------- FORMAT ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .box{border:1px solid var(--line);background:var(--panel);padding:26px;position:relative}
+  .box::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .box:hover::before{transform:scaleX(1)}
+  .box h4{font-style:italic;font-weight:900;font-size:19px;margin:12px 0 8px}
+  .box p{font-size:13px;color:var(--muted)}
+  .box .num{font-style:italic;font-weight:900;font-size:34px;color:#1e1e24;position:absolute;right:18px;top:12px}
+
+  /* ---------- POINTS ---------- */
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;margin-top:34px;align-items:start}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left}
+  th{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6d6d76;font-weight:800}
+  td b{font-style:italic;font-weight:900;color:var(--gold-1)}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .ladder{display:flex;flex-direction:column;gap:9px}
+  .step{display:flex;align-items:center;gap:14px}
+  .step .name{width:88px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .bar{height:26px;min-width:78px;background:linear-gradient(90deg,var(--gold-1),var(--gold-2));border-radius:2px;position:relative;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .bar i{
+    position:absolute;right:10px;top:0;line-height:26px;font-style:italic;font-weight:900;
+    font-size:13px;color:#111;
+  }
+
+  /* ---------- LEADERBOARD ---------- */
+  .lb{margin-top:30px;border:1px solid var(--line);background:var(--panel)}
+  .lb-row{
+    display:grid;grid-template-columns:60px 1fr 120px 120px 90px;gap:14px;align-items:center;
+    padding:15px 22px;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .lb-row:last-child{border-bottom:none}
+  .lb-row.head{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6d6d76;font-weight:800}
+  .lb-row:not(.head):hover{background:rgba(255,255,255,.025)}
+  .place{font-style:italic;font-weight:900;font-size:17px;color:#55555f}
+  .lb-row:nth-child(2) .place,.lb-row:nth-child(3) .place,.lb-row:nth-child(4) .place{color:var(--gold-1)}
+  .nick{font-weight:700}
+  .team{font-weight:900;font-style:italic}
+  .num{font-variant-numeric:tabular-nums;text-align:right}
+  .lb-note{font-size:11.5px;color:#63636d;margin-top:12px}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    text-align:center;padding:86px 24px;
+    background:radial-gradient(700px 300px at 50% 0%,rgba(255,238,0,.10),transparent 70%),#000;
+  }
+  .cta h2{font-style:italic;font-weight:900;font-size:clamp(32px,5vw,58px);letter-spacing:-.03em;text-transform:uppercase}
+  .cta p{color:var(--muted);margin:14px auto 26px;max-width:520px;font-size:14px}
+  .cta-ip{
+    display:inline-flex;align-items:center;gap:14px;border:1px solid #2c2c34;background:#0b0b0d;
+    padding:14px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:16px;
+  }
+
+  footer{padding:34px 24px;border-top:1px solid var(--line);background:var(--panel)}
+  .foot-in{max-width:var(--w);margin:0 auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot-in a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .foot-in a:hover{color:var(--gold-1)}
+  .copyr{font-size:11.5px;color:#5c5c65}
+
+  @media(max-width:960px){
+    .hero-in{grid-template-columns:1fr;gap:34px;padding-top:56px}
+    .stats-in{grid-template-columns:repeat(2,1fr);gap:24px}
+    .game{grid-template-columns:1fr}
+    .game:nth-child(even) .media{order:0}
+    .grid3,.two{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .lb-row{grid-template-columns:44px 1fr 90px;gap:10px}
+    .lb-row .hide-s{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="#" class="logo grad-text">ETERNITY</a>
+    <div class="nav-links">
+      <a href="#games">Игры</a>
+      <a href="#format">Формат</a>
+      <a href="#points">Очки и ELO</a>
+      <a href="#rating">Рейтинг</a>
+    </div>
+    <div class="nav-right">
+      <span class="lang">RU</span>
+      <a class="btn btn-gold" href="#join">Играть</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="hero-mark">E</div>
+      <h1>Чемпионат<br><span class="grad-text">Eternity</span></h1>
+      <p class="hero-tag">Майнкрафт-ивент, где восемь игр подряд решают, кто станет чемпионом. Команды, очки, ELO — и множитель, который растёт с каждой игрой.</p>
+      <p class="hero-desc">Beeptest, Spleef, KickDown, PvpChaos, Sumo и два финальных испытания — Parkour и Dodgebolt. Играют все, наблюдают все, победитель уходит с +200 ELO.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#join">Подключиться</a>
+        <a class="btn btn-ghost" href="#games">Режимы игры</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="card-head">
+          <div>
+            <div class="label">Следующий ивент</div>
+            <div class="event-title">Старт по расписанию</div>
+          </div>
+          <div class="event-sub">8 игр + финал</div>
+        </div>
+        <div class="event-sub">Формат запуска выбирает ведущий: фиксированный порядок, голосование или сумо-отбор.</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-head">
+          <div class="label">Адрес сервера</div>
+        </div>
+        <div class="ip-row">
+          <span class="ip" id="ip1">eternity.joinmc.cloud</span>
+          <button class="copy" data-copy="eternity.joinmc.cloud">Копировать</button>
+        </div>
+        <a class="btn btn-gold full" href="#join">Зайти на сервер</a>
+        <div class="hint">Java Edition 1.21.11 · ресурс-пак предлагается при входе</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stats-in">
+    <div class="stat"><b data-count="7">0</b><span>режимов</span></div>
+    <div class="stat"><b data-count="8" data-suffix="/32">0</b><span>игр в ивенте</span></div>
+    <div class="stat"><b data-count="3" data-prefix="×">0</b><span>макс. множитель</span></div>
+    <div class="stat"><b data-count="1000">0</b><span>стартовый ELO</span></div>
+    <div class="stat"><b data-count="32">0</b><span>команды</span></div>
+  </div>
+</div>
+
+<!-- ================= ИГРЫ ================= -->
+<section id="games">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="label">Режимы</div>
+        <h2 class="sec-title">Игры Eternity</h2>
+        <p class="sec-sub">Четыре режима ивента, сумо-отбор и два финальных испытания. Очки за каждое действие считаются по правилам сервера — без скрытых бонусов.</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <button class="pill on" data-filter="all">Все игры</button>
+      <button class="pill" data-filter="event">Ивент</button>
+      <button class="pill" data-filter="qual">Отбор</button>
+      <button class="pill" data-filter="final">Финал</button>
+    </div>
+
+    <div class="games" id="gameList">
+
+      <article class="game" data-cat="event">
+        <div class="media m1"><div class="ghost">Beeptest</div><div class="tag">Ивент</div></div>
+        <div class="game-body">
+          <div class="cat">Режим 01 · Ивент</div>
+          <h3>Beeptest</h3>
+          <p>Четыре этапа полос — от easy до expert — и два круга на каждый. Две жизни, короткие таймеры, никакого простоя: пройди все уровни и удержи лидерство.</p>
+          <div class="facts">
+            <div class="fact"><b>+5…+30</b><span>за уровень</span></div>
+            <div class="fact"><b>+50</b><span>за победу раунда</span></div>
+            <div class="fact"><b>2</b><span>жизни</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" data-cat="event">
+        <div class="media m2"><div class="ghost">Spleef</div><div class="tag">Ивент</div></div>
+        <div class="game-body">
+          <div class="cat">Режим 02 · Ивент</div>
+          <h3>Spleef</h3>
+          <p>Три раунда снега и лопат: подкопай соперника, скинь в бездну, собирай падающие бусты. Последний минит полосы рушится за 90 секунд до конца.</p>
+          <div class="facts">
+            <div class="fact"><b>+20</b><span>скид в бездну</span></div>
+            <div class="fact"><b>3</b><span>раунда</span></div>
+            <div class="fact"><b>20с</b><span>интервал бустов</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" data-cat="event">
+        <div class="media m3"><div class="ghost">KickDown</div><div class="tag">Ивент</div></div>
+        <div class="game-body">
+          <div class="cat">Режим 03 · Ивент</div>
+          <h3>KickDown</h3>
+          <p>Команда против команды на копиях одной арены. Паркур, кирки, рывки — и обсидиан в центре, который появляется через 20 секунд. Кто первый сломал, тот и взял раунд.</p>
+          <div class="facts">
+            <div class="fact"><b>+50</b><span>сломанный обсидиан</span></div>
+            <div class="fact"><b>+5</b><span>сброс игрока</span></div>
+            <div class="fact"><b>5</b><span>раундов</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" data-cat="event">
+        <div class="media m4"><div class="ghost">PvpChaos</div><div class="tag">Ивент</div></div>
+        <div class="game-body">
+          <div class="cat">Режим 04 · Ивент</div>
+          <h3>PvpChaos</h3>
+          <p>Один режим — три формата: Duels по одному на копии арены, FFA с кит-рулеткой и респавнами, затем Spartac со слоями и сужением. Выживает последний.</p>
+          <div class="facts">
+            <div class="fact"><b>+20</b><span>серия из 5</span></div>
+            <div class="fact"><b>3</b><span>формата</span></div>
+            <div class="fact"><b>1v1</b><span>дуэли</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" data-cat="qual">
+        <div class="media m5"><div class="ghost">Sumo</div><div class="tag">Отбор</div></div>
+        <div class="game-body">
+          <div class="cat">Режим 05 · Отбор</div>
+          <h3>Sumo</h3>
+          <p>Короткий отбор перед голосованием: телепорт на площадку, две секунды фриза и тридцать секунд на то, чтобы остаться на ногах. Выжившие получают право голоса.</p>
+          <div class="facts">
+            <div class="fact"><b>30с</b><span>на раунд</span></div>
+            <div class="fact"><b>2с</b><span>фриз на старте</span></div>
+            <div class="fact"><b>PvP</b><span>без урона</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" data-cat="final">
+        <div class="media m6"><div class="ghost">Parkour</div><div class="tag">Финал</div></div>
+        <div class="game-body">
+          <div class="cat">Режим 06 · Финал</div>
+          <h3>Parkour</h3>
+          <p>Полоса на выбывание: команда побеждает только тогда, когда финишируют все её игроки. Чекпоинты держат форму, падение в бездну возвращает на последний чекпоинт.</p>
+          <div class="facts">
+            <div class="fact"><b>300с</b><span>на прохождение</span></div>
+            <div class="fact"><b>ВСЕ</b><span>до финиша</span></div>
+            <div class="fact"><b>+200</b><span>победителю финала</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" data-cat="final">
+        <div class="media m7"><div class="ghost">Dodgebolt</div><div class="tag">Финал</div></div>
+        <div class="game-body">
+          <div class="cat">Режим 07 · Финал</div>
+          <h3>Dodgebolt</h3>
+          <p>Две команды, две полосы и одна стрела на центре — пока одна летит к тебе, вторая у соперника. Матч до двух побед, раунд по две минуты.</p>
+          <div class="facts">
+            <div class="fact"><b>2</b><span>победы до титула</span></div>
+            <div class="fact"><b>120с</b><span>раунд</span></div>
+            <div class="fact"><b>1</b><span>общая стрела</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ФОРМАТ ================= -->
+<section id="format">
+  <div class="wrap">
+    <div class="label">Как это работает</div>
+    <h2 class="sec-title">Формат чемпионата</h2>
+    <p class="sec-sub">Ивент запускает ведущий, участвуют все игроки сервера, статистика считается по итогам всех игр.</p>
+
+    <div class="grid3">
+      <div class="box">
+        <span class="num">01</span>
+        <div class="label">Сценарий</div>
+        <h4>Три способа собрать ивент</h4>
+        <p>Фиксированный порядок игр, голосование на арене или сумо-отбор права голоса. Сменяется командой ведущего без перезапуска сервера.</p>
+      </div>
+      <div class="box">
+        <span class="num">02</span>
+        <div class="label">Серия</div>
+        <h4>От 1 до 32 игр</h4>
+        <p>По умолчанию восемь игр: каждый режим проходит дважды. Счётчик «Игр: X/N» всегда в сайдбаре, голосовать за уже сыгранное нельзя.</p>
+      </div>
+      <div class="box">
+        <span class="num">03</span>
+        <div class="label">Финал</div>
+        <h4>Две команды-лидера</h4>
+        <p>После всех игр ведущий открывает финал: лидеры сами выбирают Parkour или Dodgebolt. Победитель — +200 очков и ELO, второе место — 0.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ОЧКИ ================= -->
+<section id="points">
+  <div class="wrap">
+    <div class="label">Система начисления</div>
+    <h2 class="sec-title">Очки, множитель и ELO</h2>
+    <p class="sec-sub">Очки зарабатываются действиями в раунде, множитель растёт с номером игры, ELO пересчитывается по итогам всего ивента.</p>
+
+    <div class="two">
+      <div>
+        <table>
+          <thead>
+            <tr><th>Действие</th><th>Режим</th><th style="text-align:right">Очки</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Проход уровня (easy → expert)</td><td>Beeptest</td><td class="num"><b>+5…+30</b></td></tr>
+            <tr><td>Победа в раунде</td><td>Beeptest / Spleef</td><td class="num"><b>+50</b></td></tr>
+            <tr><td>Скид соперника в бездну</td><td>Spleef</td><td class="num"><b>+20</b></td></tr>
+            <tr><td>Сломанный обсидиан</td><td>KickDown</td><td class="num"><b>+50</b></td></tr>
+            <tr><td>Убийство / серия из 5</td><td>PvpChaos</td><td class="num"><b>+20</b></td></tr>
+            <tr><td>Победа в финале</td><td>Parkour / Dodgebolt</td><td class="num"><b>+200</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="label" style="margin-bottom:14px">Множитель очков по номеру игры</div>
+        <div class="ladder" id="ladder">
+          <div class="step"><span class="name">Игра 1</span><div class="bar" data-w="33"><i>1x</i></div></div>
+          <div class="step"><span class="name">Игра 2</span><div class="bar" data-w="42"><i>1.25x</i></div></div>
+          <div class="step"><span class="name">Игра 3</span><div class="bar" data-w="50"><i>1.5x</i></div></div>
+          <div class="step"><span class="name">Игра 4</span><div class="bar" data-w="58"><i>1.75x</i></div></div>
+          <div class="step"><span class="name">Игра 5</span><div class="bar" data-w="67"><i>2x</i></div></div>
+          <div class="step"><span class="name">Игра 6</span><div class="bar" data-w="75"><i>2.25x</i></div></div>
+          <div class="step"><span class="name">Игра 7</span><div class="bar" data-w="83"><i>2.5x</i></div></div>
+          <div class="step"><span class="name">Игра 8+</span><div class="bar" data-w="100"><i>3x</i></div></div>
+        </div>
+        <p class="sec-sub" style="margin-top:16px">Рейтинг: новый игрок стартует с <b style="color:var(--gold-1)">1000 ELO</b>, коэффициент K = 32. Вне ивента очки и ELO не меняются.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= РЕЙТИНГ ================= -->
+<section id="rating">
+  <div class="wrap">
+    <div class="label">Статистика</div>
+    <h2 class="sec-title">Рейтинг сезона</h2>
+    <p class="sec-sub">Топ игроков по очкам ивента. Ниже — пример оформления; данные подтягиваются из профилей сервера.</p>
+
+    <div class="lb">
+      <div class="lb-row head">
+        <span>#</span><span>Игрок</span><span class="hide-s">Команда</span><span class="num">Очки</span><span class="num">ELO</span>
+      </div>
+      <!-- LEADERS: замените на реальные данные из plugins/Championship/profiles/ -->
+      <div id="leaders"></div>
+    </div>
+    <p class="lb-note">Пример отображения. Реальные значения берутся из профилей игроков на сервере (очки, победы, ELO).</p>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="join" style="border-bottom:none">
+  <div class="label">Присоединяйся</div>
+  <h2>Стань чемпионом <span class="grad-text">Eternity</span></h2>
+  <p>Зайди на сервер, выбери команду и проведи восемь игр подряд до финального Dodgebolt.</p>
+  <div class="cta-ip">
+    <span id="ip2">eternity.joinmc.cloud</span>
+    <button class="copy" data-copy="eternity.joinmc.cloud">Копировать</button>
+  </div>
+  <div style="margin-top:18px">
+    <a class="btn btn-ghost" id="discordBtn" href="#">Discord сервера</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <a href="#" class="logo grad-text" style="font-size:17px">ETERNITY</a>
+    <div style="display:flex;gap:22px">
+      <a href="#games">Игры</a>
+      <a href="#format">Формат</a>
+      <a href="#points">Очки</a>
+      <a href="#rating">Рейтинг</a>
+      <a href="#" id="discordFoot">Discord</a>
+    </div>
+    <div class="copyr">© 2026 Championship Eternity · Java Edition 1.21.11</div>
+  </div>
+</footer>
+
+<script>
+  // ===== НАСТРОЙКИ: замените на свои ссылки =====
+  const DISCORD_URL = "#";   // ссылка на Discord-сервер
+
+  document.getElementById("discordBtn").href = DISCORD_URL;
+  document.getElementById("discordFoot").href = DISCORD_URL;
+
+  // ===== Копирование IP =====
+  document.querySelectorAll(".copy").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+      }
+      const old = btn.textContent;
+      btn.textContent = "Скопировано";
+      setTimeout(() => btn.textContent = old, 1600);
+    });
+  });
+
+  // ===== Пример рейтинга (замените на реальные данные) =====
+  const LEADERS = [
+    { nick: "Player_One",  team: "RED",  color: "#ff4d4d", points: 1420, elo: 1284 },
+    { nick: "Player_Two",  team: "BLUE", color: "#4d9fff", points: 1310, elo: 1251 },
+    { nick: "Player_Three",team: "GOLD", color: "#ffd54a", points: 1195, elo: 1217 },
+    { nick: "Player_Four", team: "GREEN",color: "#5ad65a", points: 1080, elo: 1188 },
+    { nick: "Player_Five", team: "AQUA", color: "#4de1e1", points:  975, elo: 1163 }
+  ];
+  const box = document.getElementById("leaders");
+  LEADERS.forEach((p, i) => {
+    const row = document.createElement("div");
+    row.className = "lb-row";
+    row.innerHTML =
+      '<span class="place">' + (i + 1) + '</span>' +
+      '<span class="nick">' + p.nick + '</span>' +
+      '<span class="team hide-s" style="color:' + p.color + '">' + p.team + '</span>' +
+      '<span class="num">' + p.points + '</span>' +
+      '<span class="num">' + p.elo + '</span>';
+    box.appendChild(row);
+  });
+
+  // ===== Фильтр режимов =====
+  const pills = document.querySelectorAll(".pill");
+  const cards = document.querySelectorAll(".game");
+  pills.forEach(p => p.addEventListener("click", () => {
+    pills.forEach(x => x.classList.remove("on"));
+    p.classList.add("on");
+    const f = p.dataset.filter;
+    cards.forEach(c => {
+      c.style.display = (f === "all" || c.dataset.cat === f) ? "" : "none";
+    });
+  }));
+
+  // ===== Анимация счётчиков и полос =====
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+
+      if (el.dataset.count) {
+        const target = +el.dataset.count;
+        const pre = el.dataset.prefix || "";
+        const suf = el.dataset.suffix || "";
+        const t0 = performance.now(), dur = 1100;
+        const tick = now => {
+          const k = Math.min(1, (now - t0) / dur);
+          const v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+          el.textContent = pre + v + suf;
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      if (el.dataset.w) { el.style.width = el.dataset.w + "%"; }
+
+      io.unobserve(el);
+    });
+  }, { threshold: .4 });
+
+  document.querySelectorAll("[data-count]").forEach(el => io.observe(el));
+  document.querySelectorAll(".bar").forEach(el => { el.style.width = "0"; io.observe(el); });
+</script>
+</body>
+</html>
