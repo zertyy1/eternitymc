@@ -126,6 +126,13 @@
   const rankOf = nick => bySort().findIndex(p => p.nick === nick) + 1;
   const fmtDate = iso => iso ? iso.split("-").reverse().join(".") : "—";
   const kdaOf = p => p.kills == null ? "—" : (p.deaths ? (p.kills / p.deaths).toFixed(2) : String(p.kills));
+  // Уровень игры по лучшему месту в чемпионатах: 1→S, 2→A, …, 6→E, 7+→F, без ивентов → «—»
+  const levelOf = p => {
+    const places = (p.events || []).map(e => e.p).filter(n => n > 0);
+    if (!places.length) return "—";
+    const best = Math.min.apply(null, places);
+    return best === 1 ? "S" : (best <= 6 ? String.fromCharCode(64 + best) : "F");
+  };
 
   function renderTop() {
     const all = bySort();
@@ -157,7 +164,7 @@
     $("pElo").textContent = Math.round(p.elo);
     $("pStats").innerHTML = [
       ["Игр", p.games], ["Побед", p.wins], ["Винрейт", rate + "%"],
-      ["KDA", kdaOf(p)], ["Место в топе", "#" + rankOf(p.nick)]
+      ["KDA", kdaOf(p)], ["Уровень игры", levelOf(p)], ["Место в топе", "#" + rankOf(p.nick)]
     ].map(s => '<div class="p-stat"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>').join("");
     $("pEvents").innerHTML = (p.events || []).length
       ? '<table><thead><tr><th>Чемпионат</th><th>Дата</th><th>Место</th><th style="text-align:right">Очки</th><th style="text-align:right">ELO</th></tr></thead><tbody>' +
