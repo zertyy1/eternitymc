@@ -141,7 +141,7 @@
   .stat span{display:block;margin-top:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
   /* ---------- SECTIONS ---------- */
-  section{padding:78px 0;border-bottom:1px solid var(--line)}
+  section{padding:78px 0;border-bottom:1px solid var(--line);scroll-margin-top:76px}
   .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
@@ -218,14 +218,13 @@
   th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left}
   th{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6d6d76;font-weight:800}
   td b{font-style:italic;font-weight:900;color:var(--gold-1)}
+  td.num{white-space:nowrap}
   tr:hover td{background:rgba(255,255,255,.02)}
-  .ladder{display:flex;flex-direction:column;gap:9px}
-  .step{display:flex;align-items:center;gap:14px}
-  .step .name{width:88px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .bar{height:26px;min-width:78px;background:linear-gradient(90deg,var(--gold-1),var(--gold-2));border-radius:2px;position:relative;transition:width .8s cubic-bezier(.2,.8,.2,1)}
-  .bar i{
-    position:absolute;right:10px;top:0;line-height:26px;font-style:italic;font-weight:900;
-    font-size:13px;color:#111;
+  .mult{border:1px solid var(--line);background:var(--panel);padding:22px}
+  .mult-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:var(--grad);border-radius:3px;padding:15px 18px;
+    font-style:italic;font-weight:900;font-size:16px;color:#111;
   }
 
   /* ---------- LEADERBOARD ---------- */
@@ -238,11 +237,39 @@
   .lb-row.head{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6d6d76;font-weight:800}
   .lb-row:not(.head):hover{background:rgba(255,255,255,.025)}
   .place{font-style:italic;font-weight:900;font-size:17px;color:#55555f}
-  .lb-row:nth-child(2) .place,.lb-row:nth-child(3) .place,.lb-row:nth-child(4) .place{color:var(--gold-1)}
+  .lb-row:nth-child(-n+3) .place{color:var(--gold-1)}
   .nick{font-weight:700}
   .team{font-weight:900;font-style:italic}
   .num{font-variant-numeric:tabular-nums;text-align:right}
   .lb-note{font-size:11.5px;color:#63636d;margin-top:12px}
+
+  /* ---------- PLAYERS ---------- */
+  .tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px}
+  .search{
+    flex:1;min-width:230px;background:#0e0e11;border:1px solid #26262d;color:var(--txt);
+    padding:12px 16px;font-family:inherit;font-size:14px;border-radius:3px;outline:none;transition:.15s;
+  }
+  .search:focus{border-color:var(--gold)}
+  .search::placeholder{color:#63636d}
+  .lb-row.click{cursor:pointer}
+  .profile{margin-top:26px;border:1px solid var(--line);background:var(--panel);padding:26px;scroll-margin-top:86px}
+  .p-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .p-av{
+    width:58px;height:58px;border-radius:10px;background:var(--grad);flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-style:italic;font-weight:900;font-size:26px;color:#111;
+  }
+  .p-nick{font-style:italic;font-weight:900;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+  .p-team{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .p-elo{margin-left:auto;text-align:right}
+  .p-elo b{display:block;font-style:italic;font-weight:900;font-size:34px;line-height:1;color:var(--gold-1)}
+  .p-elo span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .p-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+  .p-stat{border:1px solid var(--line);background:var(--panel-2);padding:14px}
+  .p-stat b{display:block;font-style:italic;font-weight:900;font-size:23px;line-height:1.1;color:var(--gold-1)}
+  .p-stat span{display:block;margin-top:6px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .p-events{margin-top:26px}
+  .p-empty{color:var(--muted);font-size:13.5px;padding:14px 0 4px}
 
   /* ---------- CTA ---------- */
   .cta{
@@ -269,8 +296,10 @@
     .game:nth-child(even) .media{order:0}
     .grid3,.two{grid-template-columns:1fr}
     .nav-links{display:none}
-    .lb-row{grid-template-columns:44px 1fr 90px;gap:10px}
+    .lb-row{grid-template-columns:40px 1fr 70px 70px;gap:10px}
     .lb-row .hide-s{display:none}
+    .p-stats{grid-template-columns:repeat(2,1fr)}
+    .p-elo{margin-left:0;text-align:left}
   }
 </style>
 </head>
@@ -283,7 +312,7 @@
       <a href="#games">Игры</a>
       <a href="#format">Формат</a>
       <a href="#points">Очки и ELO</a>
-      <a href="#rating">Рейтинг</a>
+      <a href="#players">Игроки</a>
     </div>
     <div class="nav-right">
       <span class="lang">RU</span>
@@ -365,7 +394,7 @@
         <div class="game-body">
           <div class="cat">Режим 01 · Ивент</div>
           <h3>Beeptest</h3>
-          <p>Четыре этапа полос — от easy до expert — и два круга на каждый. Две жизни, короткие таймеры, никакого простоя: пройди все уровни и удержи лидерство.</p>
+          <p>Четыре этапа полос от easy до expert, два круга на каждый. Две жизни и короткие таймеры — пройди все уровни и удержи лидерство.</p>
           <div class="facts">
             <div class="fact"><b>+5…+30</b><span>за уровень</span></div>
             <div class="fact"><b>+50</b><span>за победу раунда</span></div>
@@ -379,7 +408,7 @@
         <div class="game-body">
           <div class="cat">Режим 02 · Ивент</div>
           <h3>Spleef</h3>
-          <p>Три раунда снега и лопат: подкопай соперника, скинь в бездну, собирай падающие бусты. Последний минит полосы рушится за 90 секунд до конца.</p>
+          <p>Три раунда на лопате: подкопай соперника и скинь в бездну. За 90 секунд до конца полоса начинает рушиться.</p>
           <div class="facts">
             <div class="fact"><b>+20</b><span>скид в бездну</span></div>
             <div class="fact"><b>3</b><span>раунда</span></div>
@@ -393,7 +422,7 @@
         <div class="game-body">
           <div class="cat">Режим 03 · Ивент</div>
           <h3>KickDown</h3>
-          <p>Команда против команды на копиях одной арены. Паркур, кирки, рывки — и обсидиан в центре, который появляется через 20 секунд. Кто первый сломал, тот и взял раунд.</p>
+          <p>Две команды на одинаковых аренах: паркур, кирки и обсидиан в центре. Он появляется через 20 секунд — кто сломал первый, тот и взял раунд.</p>
           <div class="facts">
             <div class="fact"><b>+50</b><span>сломанный обсидиан</span></div>
             <div class="fact"><b>+5</b><span>сброс игрока</span></div>
@@ -407,7 +436,7 @@
         <div class="game-body">
           <div class="cat">Режим 04 · Ивент</div>
           <h3>PvpChaos</h3>
-          <p>Один режим — три формата: Duels по одному на копии арены, FFA с кит-рулеткой и респавнами, затем Spartac со слоями и сужением. Выживает последний.</p>
+          <p>Три формата в одном режиме: Duels 1v1 на копии арены, FFA с кит-рулеткой и Spartac со сужением. Выживает последний.</p>
           <div class="facts">
             <div class="fact"><b>+20</b><span>серия из 5</span></div>
             <div class="fact"><b>3</b><span>формата</span></div>
@@ -421,7 +450,7 @@
         <div class="game-body">
           <div class="cat">Режим 05 · Отбор</div>
           <h3>Sumo</h3>
-          <p>Короткий отбор перед голосованием: телепорт на площадку, две секунды фриза и тридцать секунд на то, чтобы остаться на ногах. Выжившие получают право голоса.</p>
+          <p>Короткий отбор перед голосованием: телепорт, две секунды фриза и тридцать секунд, чтобы удержаться на площадке. Выжившие получают право голоса.</p>
           <div class="facts">
             <div class="fact"><b>30с</b><span>на раунд</span></div>
             <div class="fact"><b>2с</b><span>фриз на старте</span></div>
@@ -435,7 +464,7 @@
         <div class="game-body">
           <div class="cat">Режим 06 · Финал</div>
           <h3>Parkour</h3>
-          <p>Полоса на выбывание: команда побеждает только тогда, когда финишируют все её игроки. Чекпоинты держат форму, падение в бездну возвращает на последний чекпоинт.</p>
+          <p>Полоса на выбывание: команда побеждает, когда финишируют все. Падение возвращает на последний чекпоинт, чекпоинты держат форму.</p>
           <div class="facts">
             <div class="fact"><b>300с</b><span>на прохождение</span></div>
             <div class="fact"><b>ВСЕ</b><span>до финиша</span></div>
@@ -449,7 +478,7 @@
         <div class="game-body">
           <div class="cat">Режим 07 · Финал</div>
           <h3>Dodgebolt</h3>
-          <p>Две команды, две полосы и одна стрела на центре — пока одна летит к тебе, вторая у соперника. Матч до двух побед, раунд по две минуты.</p>
+          <p>Две команды и по одной стреле на центре: уклонись и попади. Матч до двух побед, раунд по две минуты.</p>
           <div class="facts">
             <div class="fact"><b>2</b><span>победы до титула</span></div>
             <div class="fact"><b>120с</b><span>раунд</span></div>
@@ -518,37 +547,63 @@
 
       <div>
         <div class="label" style="margin-bottom:14px">Множитель очков по номеру игры</div>
-        <div class="ladder" id="ladder">
-          <div class="step"><span class="name">Игра 1</span><div class="bar" data-w="33"><i>1x</i></div></div>
-          <div class="step"><span class="name">Игра 2</span><div class="bar" data-w="42"><i>1.25x</i></div></div>
-          <div class="step"><span class="name">Игра 3</span><div class="bar" data-w="50"><i>1.5x</i></div></div>
-          <div class="step"><span class="name">Игра 4</span><div class="bar" data-w="58"><i>1.75x</i></div></div>
-          <div class="step"><span class="name">Игра 5</span><div class="bar" data-w="67"><i>2x</i></div></div>
-          <div class="step"><span class="name">Игра 6</span><div class="bar" data-w="75"><i>2.25x</i></div></div>
-          <div class="step"><span class="name">Игра 7</span><div class="bar" data-w="83"><i>2.5x</i></div></div>
-          <div class="step"><span class="name">Игра 8+</span><div class="bar" data-w="100"><i>3x</i></div></div>
+        <div class="mult">
+          <div class="mult-bar">
+            <span>Игра 1 · ×1</span>
+            <span>Игра 8+ · ×3</span>
+          </div>
+          <p class="sec-sub" style="margin-top:16px">Каждая следующая игра даёт +0.25 к множителю: вторая — ×1.25, седьмая — ×2.5, с восьмой множитель упирается в ×3. Новый игрок стартует с <b style="color:var(--gold-1)">1000 ELO</b>, коэффициент K = 32. Вне ивента очки и ELO не меняются.</p>
         </div>
-        <p class="sec-sub" style="margin-top:16px">Рейтинг: новый игрок стартует с <b style="color:var(--gold-1)">1000 ELO</b>, коэффициент K = 32. Вне ивента очки и ELO не меняются.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= РЕЙТИНГ ================= -->
-<section id="rating">
+<!-- ================= ИГРОКИ ================= -->
+<section id="players">
   <div class="wrap">
     <div class="label">Статистика</div>
-    <h2 class="sec-title">Рейтинг сезона</h2>
-    <p class="sec-sub">Топ игроков по очкам ивента. Ниже — пример оформления; данные подтягиваются из профилей сервера.</p>
+    <h2 class="sec-title">Игроки и рейтинг</h2>
+    <p class="sec-sub">Топ по ELO, очкам и победам, поиск по нику и личная страница со статистикой и сыгранными чемпионатами.</p>
 
-    <div class="lb">
-      <div class="lb-row head">
-        <span>#</span><span>Игрок</span><span class="hide-s">Команда</span><span class="num">Очки</span><span class="num">ELO</span>
+    <div id="topWrap">
+      <div class="tools">
+        <input class="search" id="search" type="text" placeholder="Поиск игрока…" autocomplete="off">
+        <div class="filters" style="margin-top:0">
+          <button class="pill on" data-sort="elo">ELO</button>
+          <button class="pill" data-sort="score">Очки</button>
+          <button class="pill" data-sort="wins">Победы</button>
+        </div>
       </div>
-      <!-- LEADERS: замените на реальные данные из plugins/Championship/profiles/ -->
-      <div id="leaders"></div>
+
+      <div class="lb">
+        <div class="lb-row head">
+          <span>#</span><span>Игрок</span><span class="hide-s">Команда</span><span class="num">Очки</span><span class="num">ELO</span>
+        </div>
+        <div id="playersBody"></div>
+      </div>
+      <p class="lb-note">Пример данных: замените массив <b>PLAYERS</b> в коде сайта значениями из plugins/Championship/profiles/ (elo, games-played, wins, total-score, best-score).</p>
     </div>
-    <p class="lb-note">Пример отображения. Реальные значения берутся из профилей игроков на сервере (очки, победы, ELO).</p>
+
+    <!-- Личная страница игрока -->
+    <div class="profile" id="profile" hidden>
+      <div class="p-top">
+        <div class="p-av" id="pAv">?</div>
+        <div>
+          <div class="p-nick" id="pNick"></div>
+          <div class="p-team" id="pTeam"></div>
+        </div>
+        <div class="p-elo"><b id="pElo"></b><span>ELO</span></div>
+      </div>
+      <div class="p-stats" id="pStats"></div>
+      <div class="p-events">
+        <div class="label">Сыгранные чемпионаты</div>
+        <div id="pEvents"></div>
+      </div>
+      <div style="margin-top:22px">
+        <button class="btn btn-ghost" id="backBtn">← Ко всем игрокам</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -573,7 +628,7 @@
       <a href="#games">Игры</a>
       <a href="#format">Формат</a>
       <a href="#points">Очки</a>
-      <a href="#rating">Рейтинг</a>
+      <a href="#players">Игроки</a>
       <a href="#" id="discordFoot">Discord</a>
     </div>
     <div class="copyr">© 2026 Championship Eternity · Java Edition 1.21.11</div>
@@ -603,26 +658,107 @@
     });
   });
 
-  // ===== Пример рейтинга (замените на реальные данные) =====
-  const LEADERS = [
-    { nick: "Player_One",  team: "RED",  color: "#ff4d4d", points: 1420, elo: 1284 },
-    { nick: "Player_Two",  team: "BLUE", color: "#4d9fff", points: 1310, elo: 1251 },
-    { nick: "Player_Three",team: "GOLD", color: "#ffd54a", points: 1195, elo: 1217 },
-    { nick: "Player_Four", team: "GREEN",color: "#5ad65a", points: 1080, elo: 1188 },
-    { nick: "Player_Five", team: "AQUA", color: "#4de1e1", points:  975, elo: 1163 }
+  // ===== Данные игроков (пример) =====
+  // Замените на реальные значения из plugins/Championship/profiles/*.yml:
+  // elo, games-played → games, wins, total-score → score, best-score → best,
+  // events — история чемпионатов: {n: название, p: место, s: очки, d: прирост ELO}.
+  const PLAYERS = [
+    { nick:"Krypton",  team:"RED",  color:"#ff4d4d", elo:1312, games:16, wins:7, score:5240, best:1460,
+      events:[ {n:"Eternity #1", p:1, s:1460, d:46}, {n:"Eternity #2", p:3, s:980, d:18}, {n:"Новогодний кубок", p:2, s:1120, d:26} ] },
+    { nick:"MiraByte", team:"BLUE", color:"#4d9fff", elo:1289, games:14, wins:6, score:4870, best:1390,
+      events:[ {n:"Eternity #1", p:2, s:1390, d:34}, {n:"Eternity #2", p:1, s:1310, d:41} ] },
+    { nick:"Grimm",    team:"GOLD", color:"#ffd54a", elo:1251, games:15, wins:5, score:4610, best:1275,
+      events:[ {n:"Eternity #1", p:4, s:940, d:12}, {n:"Eternity #2", p:2, s:1275, d:30} ] },
+    { nick:"Frostq",   team:"GREEN",color:"#5ad65a", elo:1224, games:12, wins:4, score:3980, best:1180,
+      events:[ {n:"Eternity #1", p:5, s:870, d:8}, {n:"Новогодний кубок", p:3, s:1040, d:21} ] },
+    { nick:"Nyx",      team:"AQUA", color:"#4de1e1", elo:1198, games:11, wins:3, score:3520, best:1105,
+      events:[ {n:"Eternity #2", p:4, s:995, d:15} ] },
+    { nick:"Volt9",    team:"RED",  color:"#ff4d4d", elo:1176, games:10, wins:3, score:3140, best:1040,
+      events:[ {n:"Eternity #1", p:6, s:760, d:6}, {n:"Eternity #2", p:5, s:890, d:11} ] },
+    { nick:"Astra",    team:"BLUE", color:"#4d9fff", elo:1152, games:9,  wins:2, score:2760, best:980,
+      events:[ {n:"Новогодний кубок", p:4, s:980, d:14} ] },
+    { nick:"Raven",    team:"GOLD", color:"#ffd54a", elo:1131, games:8,  wins:2, score:2410, best:915,
+      events:[ {n:"Eternity #1", p:7, s:705, d:5} ] },
+    { nick:"Bloq",     team:"GREEN",color:"#5ad65a", elo:1104, games:7,  wins:1, score:1980, best:840,
+      events:[ {n:"Eternity #2", p:6, s:840, d:9} ] },
+    { nick:"Echo",     team:"AQUA", color:"#4de1e1", elo:1067, games:5,  wins:1, score:1420, best:760, events:[] }
   ];
-  const box = document.getElementById("leaders");
-  LEADERS.forEach((p, i) => {
-    const row = document.createElement("div");
-    row.className = "lb-row";
-    row.innerHTML =
-      '<span class="place">' + (i + 1) + '</span>' +
-      '<span class="nick">' + p.nick + '</span>' +
-      '<span class="team hide-s" style="color:' + p.color + '">' + p.team + '</span>' +
-      '<span class="num">' + p.points + '</span>' +
-      '<span class="num">' + p.elo + '</span>';
-    box.appendChild(row);
+
+  const $ = id => document.getElementById(id);
+  let sortKey = "elo";
+
+  const bySort = () => PLAYERS.slice().sort((a, b) => b[sortKey] - a[sortKey]);
+  const rankOf = nick => bySort().findIndex(p => p.nick === nick) + 1;
+
+  function renderTop() {
+    const all = bySort();
+    const q = $("search").value.trim().toLowerCase();
+    const list = all.filter(p => p.nick.toLowerCase().includes(q));
+    const body = $("playersBody");
+    if (!list.length) {
+      body.innerHTML = '<div class="lb-row"><span></span><span class="nick">Никого не найдено</span></div>';
+      return;
+    }
+    body.innerHTML = list.map(p =>
+      '<div class="lb-row click" data-nick="' + p.nick + '">' +
+        '<span class="place">' + (all.indexOf(p) + 1) + '</span>' +
+        '<span class="nick">' + p.nick + '</span>' +
+        '<span class="team hide-s" style="color:' + p.color + '">' + p.team + '</span>' +
+        '<span class="num">' + p.score + '</span>' +
+        '<span class="num">' + Math.round(p.elo) + '</span>' +
+      '</div>').join("");
+  }
+
+  function showProfile(nick) {
+    const p = PLAYERS.find(x => x.nick === nick);
+    if (!p) return;
+    const rate = p.games ? Math.round(p.wins / p.games * 100) : 0;
+    $("pAv").textContent = p.nick[0].toUpperCase();
+    $("pNick").textContent = p.nick;
+    $("pTeam").textContent = p.team;
+    $("pTeam").style.color = p.color;
+    $("pElo").textContent = Math.round(p.elo);
+    $("pStats").innerHTML = [
+      ["Игр", p.games], ["Побед", p.wins], ["Винрейт", rate + "%"],
+      ["Всего очков", p.score], ["Лучший результат", p.best], ["Место в топе", "#" + rankOf(p.nick)]
+    ].map(s => '<div class="p-stat"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>').join("");
+    $("pEvents").innerHTML = p.events.length
+      ? '<table><thead><tr><th>Чемпионат</th><th>Место</th><th style="text-align:right">Очки</th><th style="text-align:right">ELO</th></tr></thead><tbody>' +
+        p.events.map(e =>
+          '<tr><td><b>' + e.n + '</b></td><td>' + e.p + '</td><td class="num">' + e.s + '</td><td class="num">+' + e.d + '</td></tr>').join("") +
+        '</tbody></table>'
+      : '<p class="p-empty">Пока нет сыгранных чемпионатов — первый ивент ещё впереди.</p>';
+    $("topWrap").hidden = true;
+    $("profile").hidden = false;
+    $("profile").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function hideProfile() {
+    $("profile").hidden = true;
+    $("topWrap").hidden = false;
+  }
+
+  // строка топа → личная страница; адрес вида #player/Nick работает как ссылка
+  $("playersBody").addEventListener("click", e => {
+    const row = e.target.closest(".lb-row[data-nick]");
+    if (row) location.hash = "player/" + encodeURIComponent(row.dataset.nick);
   });
+  $("backBtn").addEventListener("click", () => { location.hash = "players"; });
+  $("search").addEventListener("input", renderTop);
+  document.querySelectorAll("[data-sort]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-sort]").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    sortKey = b.dataset.sort;
+    renderTop();
+    if (!$("profile").hidden) showProfile($("pNick").textContent);
+  }));
+  window.addEventListener("hashchange", () => {
+    const m = location.hash.match(/^#player\/(.+)$/);
+    if (m) showProfile(decodeURIComponent(m[1]));
+    else hideProfile();
+  });
+  renderTop();
+  if (/^#player\//.test(location.hash)) showProfile(decodeURIComponent(location.hash.slice(8)));
 
   // ===== Фильтр режимов =====
   const pills = document.querySelectorAll(".pill");
@@ -656,14 +792,11 @@
         requestAnimationFrame(tick);
       }
 
-      if (el.dataset.w) { el.style.width = el.dataset.w + "%"; }
-
       io.unobserve(el);
     });
   }, { threshold: .4 });
 
   document.querySelectorAll("[data-count]").forEach(el => io.observe(el));
-  document.querySelectorAll(".bar").forEach(el => { el.style.width = "0"; io.observe(el); });
 </script>
 </body>
 </html>
